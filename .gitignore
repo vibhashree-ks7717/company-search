@@ -1,0 +1,10 @@
+node_modules/
+public/
+.DS_Store
+Thumbs.db
+
+# Local company register and credentials
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
