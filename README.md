@@ -58,3 +58,27 @@ The frontend is in `index.html` and `src/`. The Node API is in `server/` and `ap
 For a public deployment with the full local index, use a Node host with persistent disk and sufficient capacity. The included Vercel configuration supports the frontend and API, but a local SQLite file is not automatically deployed or persisted there. A serverless production deployment needs a separately hosted searchable database or service. GitHub Pages alone cannot run the backend.
 
 Keep original AI chat exports in `ai-chats/` and record the requested demonstration in your own words for the take-home submission.
+
+## Render deployment
+
+The repository includes a compressed, split deployment snapshot in
+`data/deploy-index/`. It contains the searchable company name, previous name,
+registration number, state, status, incorporation date and capital fields.
+Registered addresses are omitted from this deployment copy. The source is
+[RoC-wise Company Master Data](https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data),
+published under the Government Open Data License – India. The source is a
+snapshot and coverage and current status can differ from the MCA register.
+
+On Render use a **Node Web Service**, build command `npm run build`, and start
+command `npm start`. The build restores the bundled index to `data/mca.sqlite`
+and verifies its SHA-256 checksum. Render rebuilds it on each deployment, so
+it does not rely on a persistent disk. The existing local database is left
+untouched when present. The compressed parts are intentionally committed and
+are each smaller than GitHub's per-file limit.
+
+After deployment, open `/api/health` and check that `mcaIndex.available`
+is true and `mcaIndex.count` is 1097354. Try `san radience`,
+`U72900KA2011PTC058470`, and `ivis labs pvt` in the search page.
+If the snapshot changes, regenerate an address-free index and use
+`node scripts/package-mca.mjs path/to/index.sqlite data/deploy-index`.
+Remove obsolete part files before committing the new bundle.
