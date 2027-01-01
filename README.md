@@ -2,6 +2,8 @@
 
 A responsive search page with a Node.js API. The supplied CSV contains 600 fictional companies. A local MCA-format index can hold a much larger register, and GLEIF provides additional LEI records when the index has no match.
 
+A live demo link - https://company-search-6o8c.onrender.com
+
 ## Run
 
 Use Node.js 22.13 or newer for the built-in SQLite index. Open Command Prompt in the project folder and run
